@@ -48,7 +48,7 @@ impl UnescapedRoute {
         // Update the escaped indices.
         let offset = (replace.len() as isize) - (range.len() as isize);
         for i in &mut self.escaped {
-            if *i > range.end {
+            if *i >= range.end {
                 *i = i.checked_add_signed(offset).unwrap();
             }
         }
