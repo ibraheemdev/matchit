@@ -336,7 +336,10 @@ fn double_params() {
     InsertTest(vec![
         ("/{foo}{bar}", Err(InsertError::InvalidParamSegment)),
         ("/{foo}{bar}/", Err(InsertError::InvalidParamSegment)),
-        ("/{foo}{{*bar}/", Err(InsertError::InvalidParamSegment)),
+        ("/{foo}{*bar}/", Err(InsertError::InvalidParamSegment)),
+        // The doubled opening brace is literal, leaving the closing brace unmatched.
+        ("/{foo}{{*bar}/", Err(InsertError::InvalidParam)),
+        ("/{a}{{*bar}/", Err(InsertError::InvalidParam)),
     ])
     .run()
 }
